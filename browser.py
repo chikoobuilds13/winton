@@ -18,7 +18,12 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
             page.screenshot(path=str(width)+'.png',full_page=True)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             page.mouse.wheel(0,160)
-            page.wait_for_function("document.querySelector('.truck').getBoundingClientRect().left>innerWidth*.15")
+            for attempt in range(60):
+                if page.locator('.truck').bounding_box()['x'] > width*.15:
+                    break
+                page.wait_for_timeout(50)
+            else:
+                raise AssertionError("Truck did not move on scroll")
             click('+ New load')
             page.locator('summary').filter(has_text='Import').click()
             click('Example')
