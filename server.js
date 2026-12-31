@@ -59,6 +59,7 @@ const server=http.createServer(async(req,res)=>{
   }
   const c=JSON.parse(buf);
   if(req.url==='/command'){const job=queue.then(()=>command(c));queue=job.catch(()=>{});return send(200,await job)}
+  if(req.url==='/extract'&&OLLAMA_MODEL)return send(200,await require('./evidence').extract(c.text,OLLAMA_MODEL));
   if(req.url==='/brief'&&OLLAMA_MODEL){
    const s=state(),l=s.loads.find(x=>x.ref===c.ref);assert(l,'Unknown load');
    const facts={stage:E.stages[l.stage],hold:l.hold,pending:!!l.pending,rateCents:l.rate,miles:l.miles,options:(l.plan?[l.plan]:E.rank(s,l)).map(t=>[t.unit,t.profit,t.issues])};

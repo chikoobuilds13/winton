@@ -29,3 +29,23 @@ test('HTTP workflow, concurrent updates, idempotency, documents and settlement',
  const final=await go(cmd('pay',6,{amount:280000,payment:'ACH-45'}));assert.equal(final.loads[0].stage,5);
  for(const t of [990,214,210])assert(E.edi(final.loads[0],t).includes('WT-1048'));
 });
+test('Scenario thresholds, extra waiting and no mutation',()=>{
+ const s=E.seed(),l=s.loads[0],t=E.rank(s,l)[0],opts={empty:t.empty,diesel:l.fuel,delay:0,hourly:6000,margin:15};
+ assert.equal(E.stress(l,t,opts).profit,t.profit);
+ const r=E.stress(l,t,{...opts,delay:60});assert.equal(r.profit,t.profit-6000);assert.equal(r.action,'Replan');
+ assert.equal(E.stress({...l,rate:1},t,opts).action,'Counter');
+ assert.throws(()=>E.stress(l,t,{...opts,margin:100}));assert.equal(l.rate,280000)
+});
+test('Forecast abstains on unseen lanes, current records and incomplete jobs',()=>{
+ const l=E.defaults,rows=[0,10,20,30,100].map((delay,i)=>({...l,stage:3,ref:'WK-'+i,delay}));
+ assert.equal(E.predict(rows.slice(1),l),null);
+ assert.equal(E.predict(rows,{...l,to:'Boston'}),null);
+ assert.equal(E.predict(rows,{...l,ref:'WK-1'}),null);
+ assert.equal(E.predict(rows,l).median,20);assert.equal(E.predict(rows,l).high,100);
+ rows[0].stage=1;assert.equal(E.predict(rows,l),null)
+});
+test('Model suggestions require source spans and withhold duplicates',()=>{
+ const {verify}=require('./evidence'),quote='Pay $1,555.25, origin Dayton, 17 pallets';
+ const {accepted,unresolved}=verify(quote,{facts:[{field:'rate',quote,value:'$1,555.25'},{field:'to',quote,value:'Denver'},{field:'from',quote,value:'Dayton'},{field:'from',quote,value:'Dayton'},{field:'weight',quote:'1000 lbs',value:'1000'}]});
+ assert.deepEqual(Object.keys(accepted),['rate']);assert.equal(accepted.rate.value,155525);assert(unresolved.includes('from'))
+});

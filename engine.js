@@ -50,7 +50,7 @@ const Winton=(()=>{
      check(c.weight===l.weight,'Weight differs from tender');l.bol=id(c.bol);l.tags=tags;note=l.bol
     }else if(l.stage===2){
      check(c.bol===l.bol&&c.pallets===l.pallets,'Delivery does not match bill of lading');
-     l.pod=id(c.pod);check(!s.loads.some(x=>x!==l&&x.pod===l.pod),'Duplicate delivery proof');note=l.pod
+     if(c.delay!==undefined)l.delay=num(c.delay,0,1440);l.pod=id(c.pod);check(!s.loads.some(x=>x!==l&&x.pod===l.pod),'Duplicate delivery proof');note=l.pod
     }else if(l.stage===3){
      check(c.amount===l.rate,'Invoice differs from agreed rate');l.invoice='INV-'+l.ref;note=l.invoice
     }else{check(c.amount===l.rate,'Payment differs from invoice');l.payment=id(c.payment);note=l.payment}
@@ -88,6 +88,24 @@ const Winton=(()=>{
   const body=type==='990'?['B1*WINT*'+l.ref+'**A']:type==='214'?['B10*'+l.bol+'*'+l.ref+'*WINT','LX*1','AT7*'+(l.stage>=3?'D1':'AF')+'*NS']:['B3**'+l.invoice+'*'+l.ref+'*PP**'+date+'*'+l.rate+'****WINT','L3*'+l.weight+'*G***'+l.rate];
   return ['ST*'+type+'*0001',...body,'SE*'+(body.length+2)+'*0001'].join('~\n')+'~'
  }
- return {defaults,seed,rank,apply,stages,parse,edi}
+ // Predict extra delay beyond normal service from completed trips only.
+ function predict(rows,load){
+  const norm=v=>v.trim().toLowerCase();
+  const candidates=rows.filter(r=>r.ref!==load.ref&&r.stage>=3&&Number.isInteger(r.delay)&&norm(r.to)===norm(load.to)&&r.equipment===load.equipment)
+   .map(r=>({r,d:Math.abs(r.pallets-load.pallets)/10+Math.abs(r.weight-load.weight)/20000+(norm(r.customer)===norm(load.customer)?0:1)}))
+   .filter(x=>x.d<=2).sort((a,b)=>a.d-b.d).slice(0,12).map(x=>x.r);
+  if(candidates.length<5)return null;
+  const sorted=candidates.map(r=>r.delay).sort((a,b)=>a-b);
+  return {median:sorted[Math.ceil(sorted.length*.5)-1],high:sorted[Math.ceil(sorted.length*.9)-1],refs:candidates.map(r=>r.ref)}
+ }
+ function stress(l,t,{diesel,empty,delay,hourly,margin}){
+  num(diesel,1,10000);num(empty,0,10000);num(delay,0,1440);num(hourly,0,100000);num(margin,0,80);
+  const miles=l.miles+empty,waitCost=Math.round(delay*hourly/60);
+  const cost=Math.round(miles*diesel*10/t.mpg)+miles*(t.pay+t.overhead)+l.other+l.tolls+waitCost;
+  const slack=60*(Math.min(t.available,l.hours)-Math.ceil(miles/50)-2)-delay;
+  const floor=Math.ceil(cost*100/(100-margin));
+  return {cost,waitCost,slack,floor,profit:l.rate-cost,action:slack<0?'Replan':l.rate<floor?'Counter':'Review'}
+ }
+ return {predict,stress,defaults,seed,rank,apply,stages,parse,edi}
 })();
 if(typeof module!=='undefined')module.exports=Winton;

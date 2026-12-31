@@ -30,3 +30,9 @@ The default winton.sqlite contains fictional demo data. Start a separate empty w
 ## Verification
 
 Run `node --test test.js`. For browser checks install Python Playwright and Chromium, then run `python browser.py`. See Actions for desktop and mobile captures. Use only synthetic examples during evaluation.
+
+## Why this product exists
+
+A dispatcher has a narrow window to quote a job. A rate that looks good on the loaded leg can disappear into unpaid positioning miles, higher diesel and a dock queue. Start with the offer, change those assumptions and ask whether to negotiate or replan. See [research, assumptions and evaluation](RESEARCH.md).
+
+With OLLAMA_MODEL set, New load → Import → Review with local AI sends the pasted text to local Ollama. The model proposes structured fields with quotes. The server rejects missing spans, repeats and malformed numbers. Confirm each value in context before use. Verbatim matching alone cannot guarantee semantic correctness. A model never assigns a driver or approves a hold.
