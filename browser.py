@@ -15,6 +15,8 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
             def click(label):
                 page.get_by_role('button',name=label,exact=True).click()
             page.get_by_text('WT-1048',exact=True).wait_for()
+            page.get_by_text('WT-1048',exact=True).click()
+            page.evaluate('() => window.scrollTo(0,0)')
             page.locator('#stress input[name=delay]').fill('60')
             assert 'Replan' in page.locator('#stress output').inner_text()
             page.locator('#stress input[name=delay]').fill('0')
