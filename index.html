@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Winton · Dispatch</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap"><a class="brand" href="#top"><i>W</i> Winton</a><nav><a href="#board">Dispatch</a><a href="#ledger">Activity</a><button id="fleet">Fleet</button></nav><button class="orange" id="add">+ New load</button></div></header>
+<main id="top" class="wrap">
+<section class="hero"><div class="heroCopy"><small id="mode">Dispatch desk</small><h1>On the road.</h1><span id="summary"></span></div>
+<svg viewBox="0 0 1200 306" preserveAspectRatio="xMidYMax slice" aria-hidden="true" class="sky">
+<defs><linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#f2bb79"/><stop offset=".65" stop-color="#ffdb91"/></linearGradient>
+<g id="cactus" fill="none" stroke="#383e33" stroke-width="7" stroke-linecap="round"><path d="M0 0V-73M0 -22Q-18 -22 -18 -35V-50M0 -36Q16 -36 16 -45V-57"/></g></defs>
+<path fill="url(#sunset)" d="M0 0h1200v306H0z"/><circle cx="890" cy="119" r="81" fill="#fff0bc"/>
+<path fill="#eba064" d="M0 195L180 169 350 175 532 137 570 143 604 120 620 85 686 85 704 119 764 155 840 167 914 152 1020 95 1111 101 1200 40V250H0"/>
+<path fill="#c36138" d="M0 177L160 152 330 178 451 157 510 176 647 143 710 166 784 161 806 141 833 140 845 161 902 177 991 143 1018 99 1026 51 1096 51 1110 102 1140 118 1160 98 1200 81V244H0"/>
+<path fill="#9c4528" d="M1026 51h29l-7 78-57 14 27-44zm48 0h12l8 65-17 5zM0 201l230-26 190 12 179-15 264 26 337-57v99H0"/>
+<path fill="#633a29" d="M0 192l114 6 96-13 250 17 227-10 242 12 271-32v61H0"/>
+<path fill="#343932" d="M0 202l209-6 264 17 221-5 168 12 338-28v114H0"/>
+<use href="#cactus" transform="translate(1130 216) scale(1.3)"/><use href="#cactus" transform="translate(97 227) scale(.63)"/><use href="#cactus" transform="translate(950 222) scale(.48)"/>
+<path fill="#242927" d="M0 235H1200V306H0z"/><path stroke="#b49968" stroke-width="3" d="M0 240H1200"/><path stroke="#e3c996" stroke-width="4" stroke-dasharray="64 52" d="M0 278H1200"/>
+</svg>
+<svg class="truck" viewBox="0 0 300 112" aria-hidden="true"><defs><g id="wheel"><circle r="13" fill="#171e1e"/><circle r="7" fill="#c2bcb0"/><circle r="4" fill="#495055"/></g><pattern id="rib" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0V6" stroke="#d4cfc0"/></pattern></defs>
+<ellipse cx="145" cy="103" rx="142" ry="6" fill="#151b1b"/><path d="M8 73H280V93H8Z" fill="#242929"/><rect x="3" y="7" width="190" height="73" rx="4" fill="#fff8df"/><rect x="3" y="7" width="190" height="73" fill="url(#rib)"/><path d="M6 74H192" stroke="#bc4726" stroke-width="3" stroke-dasharray="13 9"/><text x="40" y="56" font-family="Georgia" font-style="italic" font-weight="bold" font-size="37" fill="#27372d">Winton</text>
+<path fill="#ef5926" d="M198 83V12h14q25 0 31 20l11 27 29 5 6 22h-17l-9-6h-16l-5 7h-44z"/><path fill="#213632" d="M224 35h16l8 22h-24z"/><path d="M202 64h48l31 5" stroke="#ffcb79" stroke-width="4" fill="none"/><path fill="#c6c6b9" d="M200 79h34v12h-34zM278 85h17v8h-17zM194 20h4v47h-4z"/><use href="#wheel" x="28" y="90"/><use href="#wheel" x="56" y="90"/><use href="#wheel" x="152" y="90"/><use href="#wheel" x="180" y="90"/><use href="#wheel" x="257" y="90"/></svg></section>
+<div id="board"><aside><h2>Load board</h2><input id="search" type="search" placeholder="Find a load or city" aria-label="Search loads"><div id="loads"></div></aside><div id="desk"></div></div>
+<footer>Winton · Local freight workspace <a href="#top">Back to top ↑</a></footer></main>
+<dialog><div class="row"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog><div role="status" id="toast"></div>
+<script src="engine.js"></script><script src="app.js"></script></body></html>
