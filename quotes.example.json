@@ -1,0 +1,69 @@
+{
+  "fleet": [
+    {
+      "unit": "T-14",
+      "driver": "Sam Rivera",
+      "empty": 28,
+      "capacity": 42000,
+      "equipment": "Dry van",
+      "available": 10,
+      "mpg": 70,
+      "pay": 65,
+      "overhead": 37
+    },
+    {
+      "unit": "T-27",
+      "driver": "Lee Morgan",
+      "empty": 52,
+      "capacity": 44000,
+      "equipment": "Dry van",
+      "available": 19,
+      "mpg": 74,
+      "pay": 69,
+      "overhead": 35
+    },
+    {
+      "unit": "T-31",
+      "driver": "Alex Chen",
+      "empty": 16,
+      "capacity": 41000,
+      "equipment": "Reefer",
+      "available": 18,
+      "mpg": 65,
+      "pay": 74,
+      "overhead": 42
+    }
+  ],
+  "loads": [
+    {
+      "ref": "WT-1048",
+      "from": "Newark, NJ",
+      "to": "Chicago, IL",
+      "customer": "Linden Supply",
+      "miles": 790,
+      "rate": 280000,
+      "pallets": 18,
+      "weight": 31000,
+      "equipment": "Dry van",
+      "hours": 21,
+      "tolls": 8200,
+      "fuel": 385,
+      "other": 8500
+    },
+    {
+      "ref": "WT-1100",
+      "from": "Newark, NJ",
+      "to": "Chicago, IL",
+      "customer": "Linden Supply",
+      "miles": 790,
+      "rate": 280000,
+      "pallets": 18,
+      "weight": 31000,
+      "equipment": "Dry van",
+      "hours": 4,
+      "tolls": 8200,
+      "fuel": 385,
+      "other": 8500
+    }
+  ]
+}

@@ -1,6 +1,20 @@
 # Winton
 
+[MIT license](LICENSE) · [Contribute](CONTRIBUTING.md)
+
 [![Dispatch checks](https://github.com/chikoobuilds13/winton/actions/workflows/verify.yml/badge.svg)](https://github.com/chikoobuilds13/winton/actions)
+
+## Use with your own team
+
+Try a batch quote with Node 24. No database, model service or npm installation required.
+
+Copy [quotes.example.json](quotes.example.json) and replace the sample fleet and offers. T-27 should lead the first offer and every truck should have issues for the second. Quote files use cents for rate, tolls, other expenses, fuel per gallon and per-mile pay and overhead. MPG is in tenths, weight and capacity in pounds, distance in miles and availability in hours. Each offer is evaluated independently against the same fleet snapshot. Do not treat the output as a dispatch schedule or driving authorization. Pipe JSON through stdin or pass one file path. Use anonymous driver IDs.
+
+```sh
+git clone https://github.com/chikoobuilds13/winton.git
+cd winton
+node quote.js quotes.example.json
+```
 
 A local freight dispatch desk for a small carrier. A profitable load can still be a bad assignment. Winton screens out equipment, weight and scheduling conflicts before comparing estimated profit.
 

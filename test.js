@@ -49,3 +49,9 @@ test('Model suggestions require source spans and withhold duplicates',()=>{
  const {accepted,unresolved}=verify(quote,{facts:[{field:'rate',quote,value:'$1,555.25'},{field:'to',quote,value:'Denver'},{field:'from',quote,value:'Dayton'},{field:'from',quote,value:'Dayton'},{field:'weight',quote:'1000 lbs',value:'1000'}]});
  assert.deepEqual(Object.keys(accepted),['rate']);assert.equal(accepted.rate.value,155525);assert(unresolved.includes('from'))
 });
+test('portable quote ranks independent offers and rejects duplicate units',()=>{
+ const quote=require('./quote'),sample=require('./quotes.example.json');
+ const [a,b]=quote(sample);
+ assert.equal(a.candidates[0].unit,'T-27');assert(b.candidates.every(t=>t.issues.length));
+ assert.throws(()=>quote({...sample,fleet:sample.fleet.concat(sample.fleet[0])}))
+});
